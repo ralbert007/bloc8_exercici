@@ -1,0 +1,1 @@
+El flux de treball s’executa quan es fa un push a la branca main o manualment. Automatitza una validació bàsica del repositori, comprovant que existeix un fitxer README.md i que hi ha fitxers Markdown. El resultat és una execució automàtica que finalitza correctament o amb error segons les condicions.

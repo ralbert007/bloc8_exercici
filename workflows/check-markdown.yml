@@ -1,0 +1,50 @@
+# Nom del workflow (apareix en la pestanya Actions)
+name: Validació bàsica del repositori
+
+# Esdeveniments que disparen el workflow
+on:
+  push:
+    branches:
+      - main   # S'executa quan es fa push a la branca main
+  workflow_dispatch:   # Permet executar-lo manualment des de GitHub
+
+# Definició de les tasques (jobs)
+jobs:
+  validate:   # Nom del job
+    runs-on: ubuntu-latest   # S'executa en una màquina virtual Linux proporcionada per GitHub
+
+    steps:
+      # Pas 1: clonar el repositori dins del runner
+      - name: Clonar repositori
+        uses: actions/checkout@v4
+
+      # Pas 2: mostrar l'estructura de fitxers (útil per depuració)
+      - name: Mostrar estructura del projecte
+        run: ls -R
+
+      # Pas 3: comprovar que existeix el fitxer README.md
+      - name: Comprovar que existeix README.md
+        run: |
+          # Si el fitxer no existeix, mostra error i falla el workflow
+          if [ ! -f README.md ]; then
+            echo "Error: no existeix README.md"
+            exit 1
+          fi
+          # Si existeix, continua correctament
+          echo "README.md trobat correctament"
+
+      # Pas 4: comprovar que existeixen fitxers Markdown al repositori
+      - name: Comprovar que existeixen fitxers Markdown
+        run: |
+          # Busca tots els fitxers amb extensió .md
+          FILES=$(find . -name "*.md")
+
+          # Si no es troba cap, el workflow falla
+          if [ -z "$FILES" ]; then
+            echo "Error: no s'han trobat fitxers Markdown"
+            exit 1
+          fi
+
+          # Si es troben, es mostren en els logs
+          echo "Fitxers Markdown trobats:"
+          echo "$FILES"
