@@ -1,0 +1,36 @@
+name: Validació bàsica del repositori
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositori
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura
+        run: ls -R
+
+      - name: Comprovar README
+        run: |
+          if [ ! -f README.md ]; then
+            echo "No existeix README.md"
+            exit 1
+          fi
+          echo "README.md existeix correctament"
+
+      - name: Comprovar fitxers Markdown
+        run: |
+          FILES=$(find . -name "*.md")
+          if [ -z "$FILES" ]; then
+            echo "No hi ha fitxers Markdown"
+            exit 1
+          fi
+          echo "Fitxers Markdown trobats:"
+          echo "$FILES"
